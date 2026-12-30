@@ -27,6 +27,16 @@ final class Health {
     static { org.robovm.rt.bro.Bro.bind(Health.class); }
     @Bridge(symbol = "clock", optional = true) private static native long clock();
     @Bridge(symbol = "os_proc_available_memory", optional = true) private static native long os_proc_available_memory();
+    @Bridge(symbol = "creat", optional = true) private static native int creat(org.robovm.rt.bro.ptr.BytePtr path, int mode);
+    @Bridge(symbol = "dup2", optional = true) private static native int dup2(int from, int to);
+    /** test builds: everything the app logs (Java and translated native code) also goes to Documents/lab-log.txt, which the
+     *  Files app shows (plistextra.py shares Documents), so a real-iPhone problem with nothing on screen still leaves a log to send */
+    static void logToFile() {
+        try {
+            int fd = creat(org.robovm.rt.bro.ptr.BytePtr.toBytePtrAsciiZ(new File(System.getenv("HOME"), "Documents/lab-log.txt").getPath()), 0644);
+            if (fd >= 0 && dup2(fd, 2) >= 0) IosBackend.logErr = true;
+        } catch (Throwable t) { }
+    }
     static boolean on;
     private static long t0, cpu0, wall0, lastCpu, lastWall, lastFrames, lastNative, freeMin = Long.MAX_VALUE;
     private static float batt0 = -1; private static long battAt; private static int heatMax, heat0;

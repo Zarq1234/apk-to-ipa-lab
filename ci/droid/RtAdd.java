@@ -30,6 +30,7 @@ public class RtAdd {
             byte[] b = read(z.getInputStream(en));
             if (c != null && help.containsKey(c)) { if (Arrays.equals(b, help.get(c))) same++; continue; }
             if (c != null && add.containsKey(c)) { int[] k = new int[1]; b = patch(b, c, add.get(c), k); added += k[0]; seen.add(c); }
+            if ("org/robovm/rt/bro/Runtime".equals(c)) { int[] k = new int[1]; b = lock(b, k); added += k[0]; }
             ZipEntry ne = new ZipEntry(n); ne.setTime(en.getTime()); out.putNextEntry(ne); out.write(b); out.closeEntry();
         }
         long t = jar.lastModified();
@@ -62,6 +63,19 @@ public class RtAdd {
             }
         }, 0);
         return w.toByteArray();
+    }
+    // MobiVM's native-library lookup keeps its search paths and open handles in a plain ArrayList and HashMap: two threads
+    // binding at once (an app's background database thread and the main thread, Jump Ball on a real iPhone) threw
+    // ConcurrentModificationException in getHandle. Its three methods that touch them become synchronized on the class.
+    static byte[] lock(byte[] in, final int[] k) {
+        ClassReader r = new ClassReader(in); ClassWriter w = new ClassWriter(0);
+        r.accept(new ClassVisitor(Opcodes.ASM9, w) {
+            @Override public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
+                if ((n.equals("addSearchPath") || n.equals("getHandle") || n.equals("loadLibrary") && d.equals("(Ljava/lang/String;)V"))
+                    && (acc & Opcodes.ACC_SYNCHRONIZED) == 0) { acc |= Opcodes.ACC_SYNCHRONIZED; k[0]++; }
+                return super.visitMethod(acc, n, d, s, ex); }
+        }, 0);
+        return k[0] > 0 ? w.toByteArray() : in;
     }
     static void walk(File d, String at, Map<String, byte[]> o) throws IOException {
         File[] l = d.listFiles(); if (l == null) return;
