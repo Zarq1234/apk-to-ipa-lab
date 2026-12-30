@@ -4,6 +4,8 @@
 wait 12
 trytap Allow
 shot home
+tapon Subscriptions
+wait 2
 tapon Add podcast
 wait 3
 tapon Add podcast by RSS address
