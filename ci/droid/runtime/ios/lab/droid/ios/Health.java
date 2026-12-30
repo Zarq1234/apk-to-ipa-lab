@@ -58,6 +58,24 @@ final class Health {
         later(new Runnable() { public void run() { sample(); later(this, 10000); } }, 10000);
         later(new Runnable() { boolean run = true; public void run() { run = !run; prev = 0; vsync.link.setPaused(!run); later(this, run ? 2000 : 18000); } }, 5000);
         Droid.log("health: phone check on (take a screenshot to see the report)");
+        if (System.getenv("SIMULATOR_DEVICE_NAME") != null) new Thread(new Runnable() { public void run() { tlsProbe(); } }, "lab-tlsprobe").start();
+    }
+    /** Simulator checks only: a bare TLS handshake with a few servers through the platform's TLS (a podcast feed failed to
+     *  load on a real iPhone, Dec 30), logged as "tlsprobe:" lines */
+    static void tlsProbe() {
+        for (String h : new String[] { "itunes.apple.com", "feeds.simplecast.com", "www.google.com" }) {
+            try {
+                javax.net.ssl.SSLSocket k = (javax.net.ssl.SSLSocket) javax.net.ssl.SSLSocketFactory.getDefault().createSocket(h, 443);
+                k.setSoTimeout(15000);
+                Droid.log("tlsprobe: " + h + " enabled " + java.util.Arrays.toString(k.getEnabledProtocols()) + " " + k.getClass().getName());
+                k.startHandshake();
+                Droid.log("tlsprobe: " + h + " OK " + k.getSession().getProtocol() + " " + k.getSession().getCipherSuite());
+                k.close();
+            } catch (Throwable e) {
+                String m = "tlsprobe: " + h + " FAILED " + e; for (Throwable x = e.getCause(); x != null; x = x.getCause()) m += " / " + x;
+                Droid.log(m);
+            }
+        }
     }
     private static void later(Runnable r, long ms) { be.post(r, ms); }
     private static long cpu() { try { return clock(); } catch (Throwable t) { return 0; } }
