@@ -1,0 +1,14 @@
+{
+ "package": "com.armmc.app",
+ "launcher": "com.armmc.app.MainActivity",
+ "ids": 10411,
+ "layouts": 285,
+ "drawables": 776,
+ "styles": 709,
+ "public.xml": true,
+ "notes": [
+  "app icon: @mipmap/ic_launcher (mipmap-anydpi/ic_launcher.xml, adaptive)",
+  "1 resources only in other folders (tablet, landscape, night...) taken from the closest fit",
+  "other languages: 87 (19 with most of the app's texts)"
+ ]
+}

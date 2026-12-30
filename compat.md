@@ -1,0 +1,57 @@
+## Java calls MobiVM's runtime lacks (rewritten where lab.Compat has a helper)
+rewritten to helpers: 748 calls, 45 methods
+- backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+- fixed  classes using Java 8 types MobiVM lacks (java.util.function, java.util.stream, Optional ...: now lab.j8; java.time: the ThreeTen backport; java.nio.file: lab.nio; Locale$Category: lab.Compat)  x144
+- fixed  java/io/File.toPath()Llab/nio/file/Path;  x22
+- fixed  java/lang/Boolean.hashCode(Z)I  x86
+- fixed  java/lang/CharSequence.chars()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/CharSequence.codePoints()Llab/j8/stream/IntStream;  x1
+- fixed  java/lang/Character.hashCode(C)I  x1
+- fixed  java/lang/Double.hashCode(D)I (in the rt jar, but missing at run time)  x4
+- fixed  java/lang/Integer.compareUnsigned(II)I  x1
+- fixed  java/lang/Integer.hashCode(I)I (in the rt jar, but missing at run time)  x106
+- fixed  java/lang/Iterable.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/lang/Long.hashCode(J)I (in the rt jar, but missing at run time)  x61
+- fixed  java/lang/Long.max(JJ)J  x1
+- fixed  java/lang/Long.toUnsignedString(J)Ljava/lang/String;  x1
+- fixed  java/lang/Math.addExact(II)I  x2
+- fixed  java/lang/Math.addExact(JJ)J  x1
+- fixed  java/lang/Math.floorDiv(II)I  x16
+- fixed  java/lang/Math.floorDiv(JJ)J  x1
+- fixed  java/lang/Math.floorMod(II)I  x4
+- fixed  java/lang/Math.floorMod(JJ)J  x6
+- fixed  java/lang/Math.subtractExact(JJ)J  x1
+- fixed  java/lang/Math.toIntExact(J)I  x1
+- fixed  java/lang/String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;  x1
+- fixed  java/lang/System.exit(I)V (in the rt jar, but missing at run time)  x5
+- fixed  java/lang/ThreadLocal.withInitial(Llab/j8/function/Supplier;)Ljava/lang/ThreadLocal;  x2
+- fixed  java/lang/reflect/Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (in the rt jar, but missing at run time)  x213
+- fixed  java/net/URLConnection.getContentLengthLong()J  x3
+- fixed  java/nio/channels/FileChannel.open(Llab/nio/file/Path;[Llab/nio/file/OpenOption;)Ljava/nio/channels/FileChannel;  x1
+- fixed  java/util/ArrayList.forEach(Llab/j8/function/Consumer;)V  x1
+- fixed  java/util/Collection.stream()Llab/j8/stream/Stream;  x4
+- fixed  java/util/Comparator.comparing(Llab/j8/function/Function;Ljava/util/Comparator;)Ljava/util/Comparator;  x1
+- fixed  java/util/Comparator.comparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x2
+- fixed  java/util/Comparator.thenComparingLong(Llab/j8/function/ToLongFunction;)Ljava/util/Comparator;  x1
+- fixed  java/util/Date.toInstant()Lorg/threeten/bp/Instant;  x1
+- fixed  java/util/HashMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  java/util/HashMap.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/LinkedHashMap.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x2
+- fixed  java/util/Locale.forLanguageTag(Ljava/lang/String;)Ljava/util/Locale; (in the rt jar, but missing at run time)  x1
+- fixed  java/util/Locale.toLanguageTag()Ljava/lang/String; (in the rt jar, but missing at run time)  x7
+- fixed  java/util/Map.getOrDefault(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Map.putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;  x1
+- fixed  java/util/Objects.nonNull(Ljava/lang/Object;)Z  x24
+- fixed  java/util/concurrent/ConcurrentHashMap.newKeySet()Llab/j8/KeySetView;  x9
+- fixed  java/util/concurrent/ConcurrentMap.computeIfAbsent(Ljava/lang/Object;Llab/j8/function/Function;)Ljava/lang/Object;  x1
+- fixed  javax/net/ssl/SSLParameters.setApplicationProtocols([Ljava/lang/String;)V  x1
+- fixed  javax/net/ssl/SSLSocket.getApplicationProtocol()Ljava/lang/String;  x1
+- NO HELPER  java/util/PriorityQueue.<init>(Ljava/util/Comparator;)V  x1
+- NO HELPER  java/util/zip/ZipEntry.getCreationTime()Llab/nio/file/attribute/FileTime;  x4
+- NO HELPER  java/util/zip/ZipEntry.getLastAccessTime()Llab/nio/file/attribute/FileTime;  x4
+- NO HELPER  java/util/zip/ZipEntry.getLastModifiedTime()Llab/nio/file/attribute/FileTime;  x4
+- NO HELPER  java/util/zip/ZipEntry.setCreationTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x3
+- NO HELPER  java/util/zip/ZipEntry.setLastAccessTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x3
+- NO HELPER  java/util/zip/ZipEntry.setLastModifiedTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x3
+- class not in rt  javax/microedition/khronos/egl/EGL10  x57
+- class not in rt  javax/microedition/khronos/egl/EGLContext  x3

@@ -1,0 +1,376 @@
+view FrameLayout [0,0 1170x2289] bg=#ffffffff
+  view  [0,0 1170x2289] bg=#fffafafa
+    view LinearLayout [0,0 1170x2289]
+      view FrameLayout [0,0 1170x2289]
+        view FitWindowsLinearLayout #action_bar_root [0,0 1170x2289]
+          view ContentFrameLayout [0,0 1170x2289]
+            view RelativeLayout [0,0 1170x2289] bg=#fff4f3ef
+              view View #glowBlobTopRight [210,-360 1320x1320] bg=#29aac5a0
+              view View #glowBlobBottomLeftBehind [-540,1329 1500x1500] bg=#2960e98a alpha=0.4
+              canvas CoordinatorLayout #app_bar_main [0,0 1170x2289]
+                view AppBarLayout #appBarLayout [0,0 1170x3]
+                  view View #appBarLine [0,0 1170x3]
+                view ConstraintLayout [0,3 1170x2286]
+                  view FragmentContainerView #nav_host_fragment_content_main [0,0 1170x2286]
+                    view FrameLayout [0,0 1170x2286]
+                      view ViewPager2 #onboardingViewPager [0,0 1170x2286]
+                        canvas l [0,0 1170x2286]
+                          scroll ScrollView [0,0 1170x2286]
+                            view LinearLayout [0,0 1170x2286]
+                              canvas WorldPreviewView #worldPreview [0,0 1170x1196]
+                                view LinearLayout #worldHome [464,540 279x100]
+                                  label a [0,0 279x82] "Home base" bg=#ff43cc6d
+                                  image v [124,82 30x18] img=ic_world_pin_tip.png tint=#ff43cc6d
+                                view LinearLayout #worldPin1 [130,551 126x144]
+                                  view FrameLayout [0,0 126x126]
+                                    view MaterialCardView [0,12 114x114]
+                                      image v [8,8 98x98] img=img_preview_head_1.png
+                                    view View [87,0 39x39] bg=#ff43cc6d
+                                  image v [42,126 30x18] img=ic_world_pin_tip.png tint=#ffffffff
+                                view LinearLayout #worldPin3 [245,308 126x144]
+                                  view FrameLayout [0,0 126x126]
+                                    view MaterialCardView [0,12 114x114]
+                                      image v [8,8 98x98] img=img_preview_head_3.png
+                                    view View [87,0 39x39] bg=#ff43cc6d
+                                  image v [42,126 30x18] img=ic_world_pin_tip.png tint=#ffffffff
+                                view LinearLayout #worldPin2 [801,235 126x144]
+                                  view FrameLayout [0,0 126x126]
+                                    view MaterialCardView [0,12 114x114]
+                                      image v [8,8 98x98] img=img_preview_head_2.png
+                                    view View [87,0 39x39] bg=#ff43cc6d
+                                  image v [42,126 30x18] img=ic_world_pin_tip.png tint=#ffffffff
+                                view LinearLayout #worldChat [406,59 563x179]
+                                  view LinearLayout [0,0 563x159] bg=#ffffffff
+                                    label a [42,27 76x43] "mira"
+                                    label a [42,76 479x53] "found a cherry grove!"
+                                  image v #worldChatTip [434,158 36x21] img=ic_world_pin_tip.png tint=#ffffffff
+                              view LinearLayout #welcomeSheet [0,1112 1170x1174] bg=#fff4f3ef
+                                view MaterialCardView #serverPreview [60,-288 1050x585]
+                                  view ConstraintLayout [0,0 1050x585] bg=#ffffffff
+                                    view MaterialCardView #serverIconCard [48,48 144x144]
+                                      image v #serverIcon [0,0 144x144] drawn
+                                    label a #serverName [228,54 774x71] "Survival SMP"
+                                    view LinearLayout #statusRow [228,137 774x50]
+                                      view View #statusIndicator [0,10 30x30] bg=#ff43cc6d
+                                      label a #statusText [51,0 119x50] "Online"
+                                      label a #uptimeText [182,0 592x50] "· 01:10:58"
+                                    view MaterialCardView #ipAddressCard [48,240 954x297]
+                                      view LinearLayout [0,0 954x297]
+                                        view LinearLayout #ipRowsGroup [0,0 954x132]
+                                          view LinearLayout #ipRow1 [0,0 954x132]
+                                            label a #ipLabel1 [30,39 153x54] "JAVA IP" bg=#15fb923c
+                                            label a #ipValue1 [213,43 627x46] "frozen-peak-48.anvil-mc.app"
+                                            image u #ipShare1 [852,30 72x72] img=ic_share_nodes.png tint=#ff5c5b57
+                                        view LinearLayout #playersCard [0,132 954x165]
+                                          view View [0,0 954x3] bg=#ffe2e0da
+                                          view LinearLayout [0,3 954x162]
+                                            view FrameLayout #playerHeadsRow [30,30 228x102]
+                                              view MaterialCardView #playerHeadCard3 [126,0 102x102]
+                                                image v #playerHead3 [6,6 90x90] img=img_preview_head_3.png
+                                              view MaterialCardView #playerHeadCard2 [63,0 102x102]
+                                                image v #playerHead2 [6,6 90x90] img=img_preview_head_2.png
+                                              view MaterialCardView #playerHeadCard1 [0,0 102x102]
+                                                image v #playerHead1 [6,6 90x90] img=img_preview_head_1.png
+                                            view LinearLayout #playerCountColumn [294,30 570x102]
+                                              label a #playerCountText [0,0 247x53] "3 / 20 online"
+                                              label a #managePlayersText [0,56 283x46] "Manage players"
+                                            image v #playersArrow [864,51 60x60] img=ic_arrow_forward.png tint=#ff5c5b57
+                                label LineRevealTextView #titleText [60,363 1050x202] "A Minecraft server, hosted on your phone."
+                                label a #descriptionText [60,589 1050x117] "Free, no PC needed. Friends join from anywhere."
+                                label a #socialProofText [60,748 1050x48] "★ 4.7 Google Play · 200,000+ servers created"
+                                button MaterialButton #getStartedButton [60,850 1050x168] "Get started"
+                                label a #logInLink [60,1018 1050x144] "Already have an account? Login"
+                          view LinearLayout #pageRoot [1170,0 1170x2286]
+                            view NestedScrollView #pageScroll [0,144 1170x1816]
+                              view LinearLayout #pageContent [0,0 1170x1816]
+                                label LineRevealTextView #titleText [60,0 1050x202] "Which Minecraft do your friends play?"
+                                label a #descriptionText [60,310 1050x53] "Not sure? Cross-play lets everyone in." alpha=0.0
+                                view LinearLayout #editionCards [60,417 1050x876] alpha=0.0
+                                  view MaterialCardView #editionEveryoneCard [0,0 1050x315]
+                                    view LinearLayout [0,0 1050x315]
+                                      view FrameLayout [54,61 270x192]
+                                        view FrameLayout #editionEveryoneJavaTile [6,6 132x132] bg=#ffd9640a transform=1.0/1.0/-8.0
+                                          image v [33,33 66x66] img=ic_edition_java.png tint=#fff4f3ef
+                                        view FrameLayout #editionEveryoneBedrockRing [114,36 150x150] bg=#ffffffff transform=1.0/1.0/6.0
+                                          view FrameLayout #editionEveryoneBedrockTile [9,9 132x132] bg=#ff1e6fd9
+                                            image v [33,33 66x66] img=ic_edition_bedrock.png tint=#fff4f3ef
+                                      view LinearLayout [360,54 546x207]
+                                        label a [0,0 242x39] "RECOMMENDED"
+                                        label a [0,45 546x64] "Cross-play"
+                                        label a [0,115 546x92] "Java and Bedrock players in one world"
+                                      image v #editionEveryoneCheck [930,124 66x66] img=ic_check_circle.png tint=#ff43cc6d
+                                  label a [0,375 1050x43] "Or one edition only"
+                                  view LinearLayout [0,448 1050x428]
+                                    view MaterialCardView #editionJavaCard [0,0 510x428]
+                                      view LinearLayout [0,0 510x428]
+                                        view LinearLayout [48,48 414x132]
+                                          view FrameLayout #editionJavaTile [0,0 132x132] bg=#ffd9640a
+                                            image v [33,33 66x66] img=ic_edition_java.png tint=#fff4f3ef
+                                          view View [132,64 216x3]
+                                          image v #editionJavaCheck [348,33 66x66]
+                                        label a [48,222 414x57] "Java Edition"
+                                        label a [48,288 414x92] "Minecraft Launcher on PC and Mac"
+                                    view MaterialCardView #editionBedrockCard [540,0 510x428]
+                                      view LinearLayout [0,0 510x428]
+                                        view LinearLayout [48,48 414x132]
+                                          view FrameLayout #editionBedrockTile [0,0 132x132] bg=#ff1e6fd9
+                                            image v [33,33 66x66] img=ic_edition_bedrock.png tint=#fff4f3ef
+                                          view View [132,64 216x3]
+                                          image v #editionBedrockCheck [348,33 66x66]
+                                        label a [48,222 414x57] "Bedrock Edition"
+                                        label a [48,288 414x92] "Phones, consoles and Microsoft Store"
+                                view LinearLayout #exampleAddress [60,1293 1050x499] alpha=0.0
+                                  label a [0,42 1050x43] "Friends join with an address like this"
+                                  view LinearLayout [0,109 1050x390] bg=#fff7f6f3
+                                    view LinearLayout #exampleRowJava [0,0 1050x120]
+                                      label a [33,33 153x54] "JAVA IP" bg=#15fb923c
+                                      label a [216,37 801x46] "frozen-peak-48.anvil-mc.app"
+                                    view View #exampleDividerJava [0,120 1050x3] bg=#ffe2e0da
+                                    view LinearLayout #exampleRowBedrock [0,123 1050x120]
+                                      label a [33,33 214x54] "BEDROCK IP" bg=#1522b8cf
+                                      label a [277,37 740x46] "eu.anvil-mc.com | Port: 24312"
+                                    view View #exampleDividerBedrock [0,243 1050x3] bg=#ffe2e0da
+                                    view LinearLayout [0,246 1050x144]
+                                      view FrameLayout [30,21 228x102]
+                                        view MaterialCardView [126,0 102x102]
+                                          image v [6,6 90x90] img=img_preview_head_3.png
+                                        view MaterialCardView [63,0 102x102]
+                                          image v [6,6 90x90] img=img_preview_head_2.png
+                                        view MaterialCardView [0,0 102x102]
+                                          image v [6,6 90x90] img=img_preview_head_1.png
+                                      label a #exampleWho [294,47 726x50] "PC, console and mobile players"
+                            view LinearLayout #pageDock [0,1960 1170x326]
+                              button MaterialButton #editionContinueButton [60,48 1050x168] "Continue"
+                              label a #editionLater [60,246 1050x44] "You can change this later."
+                          view ConstraintLayout [2340,0 1170x2286]
+                            view LinearLayout #paywallTopBar [0,0 1170x147]
+                              view Space [24,144 1122x3]
+                            view NestedScrollView #scrollView [0,147 1170x1384]
+                              view LinearLayout #paywallColumn [0,0 1170x1684]
+                                label a #title [60,96 1050x210] "Let friends join\nfrom anywhere, 24/7" alpha=0.0
+                                label a #unlockLabel [60,324 1050x51] "Hosting on your own Wi-Fi is always free." alpha=0.0
+                                view MaterialCardView #paywallTable [60,423 1050x995] alpha=0.0
+                                  view LinearLayout #paywallRows [0,0 1050x995]
+                                    view LinearLayout [0,0 1050x120]
+                                      label a #paywallRowLabel [48,40 432x39] "WHAT'S INCLUDED"
+                                      view LinearLayout #paywallRowFreeCell [480,40 294x39]
+                                        label a #paywallRowFree [0,0 294x39] "FREE"
+                                      view LinearLayout #paywallRowPremiumCell [774,40 240x39]
+                                        label a #paywallRowPremium [0,0 240x39] "PREMIUM"
+                                    view View [0,120 1050x3] bg=#ffe2e0da
+                                    view LinearLayout [0,123 1050x134]
+                                      label a #paywallRowLabel [48,21 432x92] "🌐 Local network 24/7"
+                                      view LinearLayout #paywallRowFreeCell [480,34 294x66]
+                                        image v #paywallRowFreeMark [114,0 66x66] img=ic_check_box.png tint=#ff43cc6d
+                                      view LinearLayout #paywallRowPremiumCell [774,34 240x66]
+                                        image v #paywallRowPremiumMark [87,0 66x66] img=ic_check_box.png tint=#ff43cc6d
+                                    view View [48,257 1002x3] bg=#ffe2e0da
+                                    view LinearLayout [0,260 1050x120]
+                                      label a #paywallRowLabel [48,37 432x46] "🔗 Public tunneling"
+                                      view LinearLayout #paywallRowFreeCell [480,22 294x75]
+                                        label a #paywallRowFree [0,0 294x39] "Up to 5h/session"
+                                        label a #paywallRowFreeNote [0,39 294x36] "Manual restart"
+                                      view LinearLayout #paywallRowPremiumCell [774,22 240x75]
+                                        label a #paywallRowPremium [0,0 240x39] "Unlimited"
+                                        label a #paywallRowPremiumNote [0,39 240x36] "24/7"
+                                    view View [48,380 1002x3] bg=#ffe2e0da
+                                    view LinearLayout [0,383 1050x120]
+                                      label a #paywallRowLabel [48,37 432x46] "📺 Tunnel ads"
+                                      view LinearLayout #paywallRowFreeCell [480,40 294x39]
+                                        label a #paywallRowFree [0,0 294x39] "Yes"
+                                      view LinearLayout #paywallRowPremiumCell [774,40 240x39]
+                                        label a #paywallRowPremium [0,0 240x39] "None"
+                                    view View [48,503 1002x3] bg=#ffe2e0da
+                                    view LinearLayout [0,506 1050x120]
+                                      label a #paywallRowLabel [48,37 432x46] "📍 Server address"
+                                      view LinearLayout #paywallRowFreeCell [480,22 294x75]
+                                        label a #paywallRowFree [0,0 294x39] "Random IP"
+                                        label a #paywallRowFreeNote [0,39 294x36] "(resets)"
+                                      view LinearLayout #paywallRowPremiumCell [774,22 240x75]
+                                        label a #paywallRowPremium [0,0 240x39] "Custom IP"
+                                        label a #paywallRowPremiumNote [0,39 240x36] "(permanent)"
+                                    view View [48,626 1002x3] bg=#ffe2e0da
+                                    view LinearLayout [0,629 1050x120]
+                                      label a #paywallRowLabel [48,37 432x46] "🛡️ DDoS protection"
+                                      view LinearLayout #paywallRowFreeCell [480,40 294x39]
+                                        label a #paywallRowFree [0,0 294x39] "Basic"
+                                      view LinearLayout #paywallRowPremiumCell [774,40 240x39]
+                                        label a #paywallRowPremium [0,0 240x39] "Advanced"
+                                    view View [48,749 1002x3] bg=#ffe2e0da
+                                    view LinearLayout [0,752 1050x120]
+                                      label a #paywallRowLabel [48,37 432x46] "🎨 Premium themes"
+                                      view LinearLayout #paywallRowFreeCell [480,27 294x66]
+                                        image v #paywallRowFreeMark [114,0 66x66] img=ic_x.png tint=#ff5c5b57
+                                      view LinearLayout #paywallRowPremiumCell [774,27 240x66]
+                                        image v #paywallRowPremiumMark [87,0 66x66] img=ic_check_box.png tint=#ff43cc6d
+                                    view View [48,872 1002x3] bg=#ffe2e0da
+                                    view LinearLayout [0,875 1050x120]
+                                      label a #paywallRowLabel [48,37 432x46] "🖥️ Web dashboard"
+                                      view LinearLayout #paywallRowFreeCell [480,40 294x39]
+                                        label a #paywallRowFree [0,0 294x39] "2 hours"
+                                      view LinearLayout #paywallRowPremiumCell [774,40 240x39]
+                                        label a #paywallRowPremium [0,0 240x39] "Unlimited"
+                                label a #paywallAlso [60,1460 1050x98] "Also included\nVoice chat · AI crash help" alpha=0.0
+                                view LinearLayout #referralEntry [60,1600 1050x120] alpha=0.0
+                                  label a #referralEntryLink [0,0 1050x120] "Have a friend's code?"
+                            view LinearLayout #paywallDock [0,1531 1170x755]
+                              view ConstraintLayout #planCardsContainer [60,42 1050x267]
+                                view MaterialCardView #planMonthly [0,12 510x255]
+                                  view LinearLayout [0,0 510x255]
+                                    view LinearLayout [0,0 510x255]
+                                      view LinearLayout [39,39 432x60]
+                                        label a [0,7 372x46] "Monthly"
+                                        image v #monthlyRadio [372,0 60x60]
+                                      label a #monthlyPriceText [39,105 432x71] "..."
+                                      label a #monthlySubtitleText [39,179 0x43]
+                                view MaterialCardView #planYearly [540,12 510x255]
+                                  view LinearLayout [0,0 510x255]
+                                    view LinearLayout [0,0 510x255]
+                                      view LinearLayout [39,39 432x60]
+                                        label a [0,7 109x46] "Yearly"
+                                        view View [109,30 263x0]
+                                        image v #yearlyRadio [372,0 60x60] drawn
+                                      label a #yearlyPriceText [39,105 432x71] "..."
+                                      label a #yearlySubtitleText [39,179 0x43]
+                              button MaterialButton #subscribeButton [60,345 1050x156] "Subscribe yearly"
+                              label a #paywallContinueFree [60,501 1050x144] "Continue with free version"
+                              view LinearLayout #footerLinks [60,651 1050x92]
+                                label a #termsOfServiceButton [164,0 320x92] "Terms of Service"
+                                label a [484,21 10x50] "·"
+                                label a #privacyPolicyButton [494,0 269x92] "Privacy Policy"
+                                label a [763,21 10x50] "·"
+                                label a #helpButton [773,0 113x92] "Help"
+                          view LinearLayout #pageRoot [3510,0 1170x2286]
+                            view NestedScrollView #pageScroll [0,144 1170x1414]
+                              view LinearLayout #pageContent [0,0 1170x1414]
+                                label LineRevealTextView #titleText [60,0 1050x202] "Manage your server from your PC, too"
+                                label a #descriptionText [60,310 1050x53] "A free account takes a few seconds." alpha=0.0
+                                view MaterialCardView #dashboardPreview [60,411 1050x520] alpha=0.0
+                                  view LinearLayout [0,0 1050x520]
+                                    view LinearLayout [0,0 1050x78] bg=#ffffffff
+                                      view View [36,28 21x21] bg=#ffe2e0da
+                                      view View [72,28 21x21] bg=#ffe2e0da
+                                      view View [108,28 21x21] bg=#ffe2e0da
+                                    view View [0,78 1050x3] bg=#ffe2e0da
+                                    view LinearLayout [0,81 1050x439]
+                                      view LinearLayout [36,36 978x90]
+                                        view MaterialCardView [0,0 90x90]
+                                          image v #dashIcon [0,0 90x90] drawn
+                                        view LinearLayout [117,1 861x87]
+                                          label a [0,0 229x46] "Survival SMP"
+                                          view LinearLayout [0,52 267x35]
+                                            view LinearLayout [0,0 120x35] bg=#1f43cc6d
+                                              view View [15,10 15x15] bg=#ff43cc6d
+                                              label a [39,3 66x29] "Online"
+                                            label a [138,1 129x32] "Paper 26.3"
+                                      view LinearLayout [36,156 978x247]
+                                        view LinearLayout [0,0 326x247] bg=#ffffffff
+                                          view LinearLayout [24,24 129x33]
+                                            image v [0,0 33x33] img=ic_lucide_users.png tint=#ff43cc6d
+                                            label a [42,0 87x32] "Players"
+                                          view LinearLayout [24,69 83x53]
+                                            label a [0,0 26x53] "7"
+                                            label a [35,0 48x32] "/ 20"
+                                          label a #dashDetailPlayers [24,125 133x32] "Online now"
+                                          view LinearLayout #dashHeads [24,175 210x48]
+                                            image v [0,0 48x48] img=img_preview_head_1.png
+                                            image v [54,0 48x48] img=img_preview_head_2.png
+                                            image v [108,0 48x48] img=img_preview_head_3.png
+                                            label a [162,0 48x48] "+4" bg=#fff6f5f2
+                                        view LinearLayout [326,0 326x247] bg=#ffffffff
+                                          view LinearLayout [24,24 92x33]
+                                            image v [0,0 33x33] img=ic_bench_tps.png tint=#ff43cc6d
+                                            label a [42,0 50x32] "TPS"
+                                          view LinearLayout [24,69 148x53]
+                                            label a [0,0 91x53] "19.9"
+                                            label a [100,0 48x32] "/ 20"
+                                          label a #dashDetailTps [24,125 193x32] "22.4 ms per tick"
+                                          image v #dashSparkTps [24,175 278x48] img=img_preview_spark_tps.png
+                                        view LinearLayout [652,0 326x247] bg=#ffffffff
+                                          view LinearLayout [24,24 225x33]
+                                            image v [0,0 33x33] img=ic_memory.png tint=#ff43cc6d
+                                            label a [42,0 183x32] "Phone memory"
+                                          view LinearLayout [24,69 110x53]
+                                            label a [0,0 65x53] "3.5"
+                                            label a [74,0 36x32] "GB"
+                                          label a #dashDetailMemory [24,125 168x32] "of 8 GB in use"
+                                          image v #dashSparkMemory [24,175 278x48] img=img_preview_spark_memory.png
+                                view LinearLayout #benefitRow2 [60,979 1050x108] alpha=0.0
+                                  view FrameLayout [0,0 108x108] bg=#fff6f5f2
+                                    image v [27,27 54x54] img=ic_crown.png tint=#ff43cc6d
+                                  view LinearLayout [150,3 900x102]
+                                    label a [0,0 900x53] "Keep Premium everywhere"
+                                    label a [0,56 900x46] "Your plan and custom address follow you"
+                                view LinearLayout #benefitRow3 [60,1135 1050x108] alpha=0.0
+                                  view FrameLayout [0,0 108x108] bg=#fff6f5f2
+                                    image v [27,27 54x54] img=ic_gift.png tint=#ff43cc6d
+                                  view LinearLayout [150,3 900x102]
+                                    label a [0,0 900x53] "Invite friends"
+                                    label a [0,56 900x46] "1 month free for you and your friend"
+                            view LinearLayout #pageDock [0,1558 1170x728]
+                              button MaterialButton #continueGoogleButton [60,48 1050x168] "Continue with Google"
+                                image [48,48 72x72] img=ic_google.png
+                              button MaterialButton #signUpEmailButton [60,246 1050x168] "Sign up with email"
+                                image [48,48 72x72] img=ic_email.png tint=#ff131411
+                              label a #skipForNowText [60,414 1050x144] "Skip for now"
+                              label a #legalText [60,558 1050x134] "By continuing you agree to the Terms of Service and Privacy Policy. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft."
+              view LinearLayout #bottomStack [0,2289 1170x0]
+
+# drawn (screen position and size)
+image [-450,-554 2025x2520]
+text 'Home base' [500,558 206x39]
+image [588,625 30x18]
+image [138,574 98x98]
+image [172,680 30x18]
+image [253,331 98x98]
+image [287,437 30x18]
+image [809,258 98x98]
+image [843,364 30x18]
+text 'mira' [448,86 77x36]
+text 'found a cherry grove!' [448,135 472x45]
+image [841,220 35x21]
+image [108,875 144x144]
+text 'Survival SMP' [288,877 361x60]
+text 'Online' [339,961 119x42]
+text '· 01:10:58' [470,961 187x42]
+text 'JAVA IP' [159,1113 112x30]
+text 'frozen-peak-48.anvil-mc.app' [321,1107 549x39]
+image [972,1109 48x48]
+image [270,1238 90x90]
+image [207,1238 90x90]
+image [144,1238 90x90]
+text '3 / 20 online' [402,1229 250x45]
+text 'Manage players' [402,1285 277x39]
+image [972,1253 60x60]
+text 'A Minecraft server,' [60,1472 776x84]
+text 'hosted on your phone.' [60,1575 926x84]
+text 'Free, no PC needed. Friends jo' [60,1701 696x45]
+text 'from anywhere.' [60,1764 342x45]
+text '★ 4.7 Google Play · 200,000+ s' [60,1860 945x41]
+text 'Get started' [452,2017 267x48]
+text 'Already have an account? Login' [280,2176 612x44]
+text 'Which Minecraft do your' [1230,141 1008x84]
+text 'friends play?' [1230,244 536x84]
+text 'Continue' [1651,2063 209x48]
+text 'You can change this later.' [1538,2206 434x38]
+text 'Monthly' [2439,1631 142x39]
+text '...' [2439,1689 48x60]
+text 'Yearly' [2979,1631 108x39]
+text '...' [2979,1689 48x60]
+text 'Subscribe yearly' [2731,1925 389x48]
+text 'Continue with free version' [2666,2078 519x44]
+text 'Terms of Service' [2582,2206 285x38]
+text '·' [2884,2203 11x42]
+text 'Privacy Policy' [2912,2206 233x38]
+text '·' [3163,2203 11x42]
+text 'Help' [3191,2206 78x38]
+text 'Manage your server from' [3570,141 1023x84]
+text 'your PC, too' [3570,244 500x84]
+text 'Continue with Google' [3902,1661 494x48]
+image [3618,1657 72x72]
+text 'Sign up with email' [3939,1859 420x48]
+image [3618,1855 72x72]
+text 'Skip for now' [3971,2018 248x44]
+text 'By continuing you agree to the' [3582,2117 1027x35]
+text 'Not an official Minecraft prod' [3597,2163 1000x35]
+text 'with Mojang or Microsoft.' [3896,2210 399x35]

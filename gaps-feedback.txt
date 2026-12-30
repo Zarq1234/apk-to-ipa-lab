@@ -1,0 +1,118 @@
+APK2IPA missing-parts feedback v1
+app: Anvil-MC | package com.armmc.app | version 2.4.4 | sdk 26-36
+converter: 03c802b7be | 2026-12-30 17:33 UTC | https://github.com/Zarq1234/apk-to-ipa-lab/actions/runs/52793347784
+summary: 4 Android parts called but not translated; 13 native libraries; 99.6% of Android uses covered
+verdict: Stopped by: nothing in the translator; Google's integrity or licence check is flagged, not faked, so that check fails on iPhone. Fixable: no, by design.
+called-missing:
+  android.content.Context.bindService() x1
+  bindService com.google.android.play.core.install.BIND_UPDATE_SERVICE com.android.vending x1
+  BitmapShader x1
+  ImageView.setImageIcon x1
+reached-not-called:
+  android.opengl.GLException.<init>
+  android.text.Annotation.getKey()
+  android.text.Annotation.getValue()
+  android.app.Activity.requestDragAndDropPermissions()
+  android.app.ApplicationExitInfo.getImportance()
+  android.app.ApplicationExitInfo.getProcessName()
+  android.app.ApplicationExitInfo.getReason()
+  android.app.ApplicationExitInfo.getTimestamp()
+  android.content.pm.PackageManager.requestChecksums()
+  android.graphics.Paint.isElegantTextHeight()
+  android.media.AudioRecordingConfiguration.getAudioDevice()
+  android.media.AudioRecordingConfiguration.getClientAudioSessionId()
+  android.media.AudioRecordingConfiguration.getClientAudioSource()
+  android.media.AudioRecordingConfiguration.getClientFormat()
+  android.media.AudioRecordingConfiguration.getFormat()
+  android.media.metrics.TrackChangeEvent$Builder.setTrackState()
+  android.view.KeyEvent.getKeyData()
+  android.view.View.getDrawingCache()
+  android.view.View.onVisibilityAggregated()
+  android.view.WindowInsets.getRoundedCorner()
+  android.widget.TextView.getTextClassifier()
+  android.widget.TextView.onSelectionChanged()
+  android.widget.TextView.setImeHintLocales()
+  android.widget.TextView.setTextClassifier()
+  android.accessibilityservice.AccessibilityServiceInfo.getSettingsActivityName()
+  android.adservices.measurement.MeasurementManager.get()
+  android.adservices.measurement.MeasurementManager.getMeasurementApiStatus()
+  android.adservices.measurement.MeasurementManager.registerSource()
+  android.adservices.measurement.MeasurementManager.registerTrigger()
+  android.adservices.topics.EncryptedTopic.getEncapsulatedKey()
+  android.adservices.topics.EncryptedTopic.getEncryptedTopic()
+  android.adservices.topics.EncryptedTopic.getKeyIdentifier()
+  android.adservices.topics.GetTopicsRequest$Builder.build()
+  android.adservices.topics.GetTopicsRequest$Builder.setAdsSdkName()
+  android.adservices.topics.GetTopicsRequest$Builder.setShouldRecordObservation()
+  android.adservices.topics.GetTopicsResponse.getEncryptedTopics()
+  android.adservices.topics.GetTopicsResponse.getTopics()
+  android.adservices.topics.Topic.getModelVersion()
+  android.adservices.topics.Topic.getTaxonomyVersion()
+  android.adservices.topics.Topic.getTopicId()
+  ... and 202 more
+missing-classes:
+  android.opengl.GLException (19)
+  android.media.metrics.TrackChangeEvent$Builder (17)
+  android.media.AudioRecordingConfiguration (16)
+  android.app.ApplicationExitInfo (15)
+  android.media.metrics.PlaybackMetrics$Builder (14)
+  android.app.Notification$ProgressStyle (8)
+  android.media.metrics.PlaybackErrorEvent$Builder (6)
+  android.media.metrics.PlaybackSession (6)
+  android.text.Annotation (6)
+  android.adservices.measurement.MeasurementManager (4)
+  android.adservices.topics.GetTopicsRequest$Builder (4)
+  android.credentials.CreateCredentialRequest$Builder (4)
+  android.credentials.CredentialOption$Builder (4)
+  android.graphics.drawable.AnimatedImageDrawable (4)
+  android.media.LoudnessCodecController (4)
+  android.media.metrics.NetworkEvent$Builder (4)
+  android.media.metrics.PlaybackStateEvent$Builder (4)
+  android.media.projection.MediaProjection (4)
+  android.renderscript.ScriptIntrinsicBlur (4)
+  android.adservices.topics.EncryptedTopic (3)
+  android.adservices.topics.Topic (3)
+  android.app.BroadcastOptions (3)
+  android.app.Notification$ProgressStyle$Segment (3)
+  android.credentials.CredentialManager (3)
+  android.credentials.GetCredentialRequest$Builder (3)
+  android.net.wifi.p2p.WifiP2pGroup (3)
+  android.renderscript.Allocation (3)
+  android.view.ScrollFeedbackProvider (3)
+  android.webkit.TracingController (3)
+  android.accessibilityservice.AccessibilityServiceInfo (2)
+  ... and 33 more
+java:
+  backport  org/threeten/bp/ (java.time: the ThreeTen backport, BSD licence)
+  NO HELPER  java/util/PriorityQueue.<init>(Ljava/util/Comparator;)V  x1
+  NO HELPER  java/util/zip/ZipEntry.getCreationTime()Llab/nio/file/attribute/FileTime;  x4
+  NO HELPER  java/util/zip/ZipEntry.getLastAccessTime()Llab/nio/file/attribute/FileTime;  x4
+  NO HELPER  java/util/zip/ZipEntry.getLastModifiedTime()Llab/nio/file/attribute/FileTime;  x4
+  NO HELPER  java/util/zip/ZipEntry.setCreationTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x3
+  NO HELPER  java/util/zip/ZipEntry.setLastAccessTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x3
+  NO HELPER  java/util/zip/ZipEntry.setLastModifiedTime(Llab/nio/file/attribute/FileTime;)Ljava/util/zip/ZipEntry;  x3
+  class not in rt  javax/microedition/khronos/egl/EGL10  x57
+  class not in rt  javax/microedition/khronos/egl/EGLContext  x3
+  javax.naming.directory.InitialDirContext	1 app classes, e.g. d7.q0
+  java.util.concurrent.atomic.LongAdder	1 app classes, e.g. d7.t1
+  reflection java.util.function.BiFunction	1 app classes, e.g. f7.f
+  reflection java.security.AlgorithmConstraints	1 app classes, e.g. f7.f
+native:
+  libarmor.so
+  libc++_shared.so
+  libcrashguard.so
+  libdatachannel-java-148c8243165d.so
+  libdatachannel-java-58ea2a31eff2.so
+  libdatachannel-java-9d85767b059e.so
+  libdatachannel-java-a4d2f2f59d09.so
+  libdatastore_shared_counter.so
+  libfrp.so
+  libjnidispatch.so
+  libjrelauncher.so
+  liblkjingle_peerconnection_so.so
+  libstatx_shim.so
+iphone-parts:
+  Home screen widgets
+kept-to-apple:
+  Quick settings tile
+end

@@ -1,0 +1,4 @@
+javax.naming.directory.InitialDirContext	1 app classes, e.g. d7.q0
+java.util.concurrent.atomic.LongAdder	1 app classes, e.g. d7.t1
+reflection java.util.function.BiFunction	1 app classes, e.g. f7.f
+reflection java.security.AlgorithmConstraints	1 app classes, e.g. f7.f
