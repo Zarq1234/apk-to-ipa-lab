@@ -70,12 +70,15 @@ public class RtAdd {
     // CopyOnWriteArrayList in Runtime's static block; the methods themselves stay as they are (making them synchronized
     // changed their compiled names and broke the link).
     static byte[] lock(byte[] in, final int[] k) {
-        try { if (new String(in, "ISO-8859-1").contains("java/util/concurrent/CopyOnWriteArrayList")) return in; } catch (UnsupportedEncodingException e) { }
+        boolean has = false; try { has = new String(in, "ISO-8859-1").contains("java/util/concurrent/CopyOnWriteArrayList"); } catch (UnsupportedEncodingException e) { }
+        final boolean cow = !has;
         ClassReader r = new ClassReader(in); ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         r.accept(new ClassVisitor(Opcodes.ASM9, w) {
             @Override public MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
+                // a jar patched by the Dec 30 try (methods made synchronized) can come back from a build cache: undone here
+                if ((acc & Opcodes.ACC_SYNCHRONIZED) != 0 && (n.equals("addSearchPath") || n.equals("getHandle") || n.equals("loadLibrary"))) { acc &= ~Opcodes.ACC_SYNCHRONIZED; k[0]++; }
                 MethodVisitor v = super.visitMethod(acc, n, d, s, ex);
-                if (!n.equals("<clinit>")) return v;
+                if (!cow || !n.equals("<clinit>")) return v;
                 return new MethodVisitor(Opcodes.ASM9, v) {
                     @Override public void visitFieldInsn(int op, String o, String f, String fd) {
                         if (op == Opcodes.PUTSTATIC && f.equals("searchPaths") && fd.equals("Ljava/util/List;")) {
